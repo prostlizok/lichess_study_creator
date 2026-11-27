@@ -296,23 +296,49 @@ def parse_study_export(text: str) -> list[RemoteChapter]:
     return chapters
 
 
+# Tags kept in lesson files. Source / Annotator preserve attribution when material comes from elsewhere.
+LESSON_TAGS = ("Event", "Orientation", "ChapterMode", "SetUp", "FEN", "Source", "Annotator")
+
+
+def read_games(text: str) -> list[chess.pgn.Game]:
+    """Parse a PGN text as-is (no lesson transformations)."""
+    return list(_read_games(text))
+
+
+def lesson_game_text(game: chess.pgn.Game) -> str:
+    """Export one game with only lesson tags, in a tidy format."""
+    fen = game.headers.get("FEN")
+    if not fen or _start_fen(game) is None:  # drop FEN tags that are just the initial position
+        game.headers.pop("FEN", None)
+        game.headers.pop("SetUp", None)
+    else:
+        game.headers["SetUp"] = "1"
+    for tag in list(game.headers.keys()):
+        if tag not in LESSON_TAGS:
+            del game.headers[tag]
+    exporter = chess.pgn.StringExporter(headers=True, variations=True, comments=True, columns=100)
+    return game.accept(exporter)
+
+
 def to_lesson_pgn(chapters: list[RemoteChapter]) -> str:
-    """Convert exported study chapters back into lesson-file format."""
+    """Convert exported study chapters into lesson-file format (keeps author + source link)."""
     out = []
     for ch in chapters:
         game = ch.game
-        fen = game.headers.get("FEN")
-        game.headers.clear()
+        source = game.headers.get("ChapterURL")
         game.headers["Event"] = ch.name
         if ch.orientation:
             game.headers["Orientation"] = ch.orientation
         game.headers["ChapterMode"] = ch.mode
-        if fen and ch.fen:
-            game.headers["SetUp"] = "1"
-            game.headers["FEN"] = fen
-        # Seven Tag Roster defaults get re-added by python-chess; strip them for a tidy file.
-        for tag in ("Site", "Date", "Round", "White", "Black", "Result"):
-            game.headers.pop(tag, None)
-        exporter = chess.pgn.StringExporter(headers=True, variations=True, comments=True, columns=100)
-        out.append(game.accept(exporter))
+        if source:
+            game.headers["Source"] = source
+        out.append(lesson_game_text(game))
     return "\n\n".join(out) + "\n"
+
+
+_NUMBER_PREFIX = re.compile(r"^\s*(?:chapter\s*)?\d+\s*[.):\-–]\s*", re.IGNORECASE)
+
+
+def strip_number(name: str) -> str:
+    """'3. Lucena' / 'Chapter 3: Lucena' -> 'Lucena'."""
+    return _NUMBER_PREFIX.sub("", name).strip() or name

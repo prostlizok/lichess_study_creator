@@ -20,6 +20,52 @@ anything is uploaded.
 .venv/bin/python study.py pull   https://lichess.org/study/AbCd1234 -o lessons/my_study.pgn
 ```
 
+### Making studies from books, articles and notes
+
+In Claude Code (started in this folder) run:
+
+```
+/make-study ~/Books/endgames.pdf pages 40-62, rook endings, beginner
+/make-study https://some-site/article-about-the-london-system
+/make-study games/my_annotated_games.pgn
+/make-study "Lucena and Philidor positions"
+```
+
+Claude reads the source and turns diagrams into positions, checking each one. It then writes
+`lessons/<slug>.pgn`, runs `check` + `analyze` until clean, and publishes. The full procedure is in
+`.claude/skills/make-study/SKILL.md`.
+
+### Collecting and merging sources
+
+```bash
+# Lichess studies, single chapters, Practice pages and games → sources/<id>.pgn (lesson format)
+.venv/bin/python study.py fetch https://lichess.org/study/AbCd1234
+.venv/bin/python study.py fetch https://lichess.org/practice/checkmates/piece-checkmates-i/BJy6fEDf
+.venv/bin/python study.py fetch https://lichess.org/AbCdEfGh/black -o sources/game.pgn
+
+# combine chapters from several files (pick chapters with :1-3,5), renumbered, exact duplicates dropped
+.venv/bin/python study.py merge sources/a.pgn:1-3 sources/b.pgn lessons/italian_game.pgn:6 -o lessons/mix.pgn
+```
+
+Fetched chapters keep `[Source]` (original link) and `[Annotator]` (author) tags for attribution.
+`sources/` is not committed, because it holds other people's material. With `/make-study`, you can
+give several links at once ("merge these three studies into one, beginner level") and Claude
+rewrites them into one consistent lesson rather than a plain merge. Chess.com articles work
+like any web page; Chess.com's members-only lessons can't be fetched (no API, and their terms
+forbid scraping), but you can paste their moves into the chat.
+
+### Checking chess content
+
+```bash
+.venv/bin/python study.py analyze lessons/italian_game.pgn            # Stockfish + Lichess tablebase
+.venv/bin/python study.py analyze lessons/italian_game.pgn --notes    # also: equally good moves a quiz rejects
+.venv/bin/python study.py position --fen "<FEN>" --moves "1. Rd1+ Kc7"   # print a board (diagram check)
+```
+
+`analyze` reports moves marked `!` that are mistakes, `?` marks on moves that are fine, wrong
+"correct answers" in interactive lessons, and unmarked blunders. Endgames with ≤7 pieces are checked
+against the tablebase, so the result is exact. Needs Stockfish (`brew install stockfish`).
+
 `create` remembers which study belongs to which lesson file (in `.studies.json`, not committed),
 so `update` needs no study id. For a study made elsewhere, pass `--study <id or URL>` once.
 

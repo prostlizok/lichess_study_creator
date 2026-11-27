@@ -29,13 +29,29 @@ def parse_study_id(value: str) -> str:
     raise ValueError(f"'{value}' is not a Lichess study id or URL")
 
 
+def parse_lichess_url(value: str) -> tuple[str, str, str | None]:
+    """Classify a Lichess URL/id: ('study', studyId, chapterId|None) or ('game', gameId, 'white'|'black'|None).
+
+    Handles study links, Lichess Practice links (each practice page is a study) and game links.
+    """
+    m = re.search(r"lichess\.org/(?:study|practice/[^/]+/[^/]+)/([A-Za-z0-9]{8})(?:/([A-Za-z0-9]{8}))?", value)
+    if m:
+        return "study", m.group(1), m.group(2)
+    m = re.search(r"lichess\.org/(?:game/export/)?([A-Za-z0-9]{8})(?:[A-Za-z0-9]{4})?(?:/(white|black))?/?(?:[#?].*)?$", value)
+    if m:
+        return "game", m.group(1), m.group(2)
+    if re.fullmatch(r"[A-Za-z0-9]{8}", value):
+        return "study", value, None
+    raise ValueError(f"Not a Lichess study, practice or game link: {value}")
+
+
 class LichessClient:
-    def __init__(self, token: str, base_url: str = BASE_URL):
+    def __init__(self, token: str | None = None, base_url: str = BASE_URL):
         self.base_url = base_url.rstrip("/")
         self.session = requests.Session()
-        self.session.headers.update(
-            {"Authorization": f"Bearer {token}", "User-Agent": USER_AGENT}
-        )
+        self.session.headers["User-Agent"] = USER_AGENT
+        if token:  # public studies and games can be downloaded without one
+            self.session.headers["Authorization"] = f"Bearer {token}"
 
     # ---- low level -------------------------------------------------------
 
@@ -112,6 +128,14 @@ class LichessClient:
     def export_study_pgn(self, study_id: str) -> str:
         """All chapters as PGN, with ChapterName / ChapterURL / ChapterMode / Orientation tags."""
         return self._request("GET", f"/api/study/{study_id}.pgn").text
+
+    def export_chapter_pgn(self, study_id: str, chapter_id: str) -> str:
+        return self._request("GET", f"/api/study/{study_id}/{chapter_id}.pgn").text
+
+    def export_game_pgn(self, game_id: str) -> str:
+        """A game with its annotations (literate = include move-quality text)."""
+        params = {"literate": "true", "clocks": "false", "evals": "false", "opening": "true"}
+        return self._request("GET", f"/game/export/{game_id}", params=params).text
 
     def update_chapter_moves(self, study_id: str, chapter_id: str, pgn: str) -> None:
         """Replace a chapter's move tree (comments, variations, arrows). Tags and settings are kept."""
