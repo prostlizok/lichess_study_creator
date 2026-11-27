@@ -3,65 +3,94 @@
 [ChapterMode "normal"]
 
 { The Italian Game is one of the oldest openings, played for over 400 years. It follows three simple opening rules: control the center, develop pieces quickly and get the king safe. Step through the moves and read each comment. }
-1. e4 { White takes the center and opens lines for the queen and the f1 bishop. [%csl Gd5,Gf5] } 1... e5 { Black claims a share of the center too. }
-2. Nf3 { Develops a knight toward the center and attacks the e5 pawn. [%cal Rf3e5] } 2... Nc6 { Black develops and defends e5. [%cal Gc6e5] }
-3. Bc4 { This is the Italian Game! The bishop aims at f7, the weakest square in Black's position, because only the king defends it. [%cal Gc4f7] [%csl Rf7] }
-3... Bc5 { The Giuoco Piano ("quiet game"): Black puts the bishop on the same kind of active square, aiming at f2. [%cal Gc5f2] } ( 3... Nf6 { The Two Knights Defense, which counterattacks e4. Chapters 4 and 7 cover it. } ) ( 3... Nd4 { A trick move. Chapter 5 explains how to handle it. } )
-4. c3 { Prepares d4 to build a big pawn center. [%cal Gd2d4] } 4... Nf6 { Develops and attacks e4. [%cal Rf6e4] }
-5. d3 { The modern calm approach (Giuoco Pianissimo): protect e4 and keep the tension. Chapter 3 shows the sharper 5.d4. } 5... d6 { Black also defends e5 and opens the c8 bishop. }
-6. O-O { King safety first! } 6... O-O
-7. Re1 { The rook supports e4 and prepares d4 later. White's typical plan from here: h3, Nbd2-f1-g3 and a slow d3-d4 when ready. Both sides have healthy, harmonious positions. That's the Italian: simple development with a clear target on f7. }
+1. e4 { White takes the center and opens lines for the queen and the f1 bishop. [%csl Gd5,Gf5] }
+1... e5 { Black claims a share of the center too. } 2. Nf3
+{ Develops a knight toward the center and attacks the e5 pawn. [%cal Rf3e5] } 2... Nc6
+{ Black develops and defends e5. [%cal Gc6e5] } 3. Bc4
+{ This is the Italian Game! The bishop aims at f7, the weakest square in Black's position, because only the king defends it. [%csl Rf7][%cal Gc4f7] }
+3... Bc5
+{ The Giuoco Piano ("quiet game"): Black puts the bishop on the same kind of active square, aiming at f2. [%cal Gc5f2] }
+( 3... Nf6 { The Two Knights Defense, which counterattacks e4. Chapters 4 and 7 cover it. } ) (
+3... Nd4 { A trick move. Chapter 5 explains how to handle it. } ) 4. c3
+{ Prepares d4 to build a big pawn center. [%cal Gd2d4] } 4... Nf6
+{ Develops and attacks e4. [%cal Rf6e4] } 5. d3
+{ The modern calm approach (Giuoco Pianissimo): protect e4 and keep the tension. Chapter 3 shows the sharper 5.d4. }
+5... d6 { Black also defends e5 and opens the c8 bishop. } 6. O-O { King safety first! } 6... O-O
+7. Re1
+{ The rook supports e4 and prepares d4 later. White's typical plan from here: h3, Nbd2-f1-g3 and a slow d3-d4 when ready. Both sides have healthy, harmonious positions. That's the Italian: simple development with a clear target on f7. }
+*
 
 [Event "2. Practice: play the Italian"]
 [Orientation "white"]
 [ChapterMode "gamebook"]
 
 { Your turn! Play the Italian Game as White. Black's replies are played automatically. If you play a different move, you'll get a hint. }
-1. e4 { Great start: take the center. } 1... e5
-2. Nf3 { Good! Develop and attack e5. } ( 2. Bc4 { Not bad (it's the Bishop's Opening), but in the Italian we first develop the knight and attack e5. } ) 2... Nc6
-3. Bc4 { That's the Italian Game! The bishop eyes f7. [%cal Gc4f7] } ( 3. Bb5 { That's the Ruy Lopez, a great opening, but today we're practicing the Italian. Put the bishop on the diagonal that points at f7. } ) ( 3. Bd3 { This blocks your own d-pawn and the c1 bishop. Find a better square, one that targets f7. } ) 3... Bc5
-4. c3 { Right: prepare d4 for a strong center. [%cal Gd2d4] } 4... Nf6 { Black attacks your e4 pawn! [%cal Rf6e4] }
-5. d3 { Solid! The pawn protects e4. } ( 5. d4 { Also a good move (see chapter 3), but here practice the calm way: protect e4 with a pawn. } ) 5... d6
-6. O-O { King safety first. Well done! } 6... O-O
-7. Re1 { Excellent! The rook supports e4. You've played the Italian Game like a master: center, development, castling. }
+1. e4 { Great start: take the center. } 1... e5 2. Nf3 { Good! Develop and attack e5. } ( 2. Bc4
+{ Not bad (it's the Bishop's Opening), but in the Italian we first develop the knight and attack e5. The green arrow shows the right move. [%cal Rf1c4,Gg1f3] }
+) 2... Nc6 3. Bc4 { That's the Italian Game! The bishop eyes f7. [%cal Gc4f7] } ( 3. Bb5
+{ That's the Ruy Lopez, a great opening, but today we're practicing the Italian. Put the bishop on the diagonal that points at f7. The green arrow shows the right move. [%cal Rf1b5,Gf1c4] }
+) ( 3. Bd3
+{ This blocks your own d-pawn and the c1 bishop. Find a better square, one that targets f7. The green arrow shows the right move. [%cal Rf1d3,Gf1c4] }
+) 3... Bc5 4. c3 { Right: prepare d4 for a strong center. [%cal Gd2d4] } 4... Nf6
+{ Black attacks your e4 pawn! [%cal Rf6e4] } 5. d3 { Solid! The pawn protects e4. } ( 5. d4
+{ Also a good move (see chapter 3), but here practice the calm way: protect e4 with a pawn. The green arrow shows the right move. [%cal Rd2d4,Gd2d3] }
+) 5... d6 6. O-O { King safety first. Well done! } 6... O-O 7. Re1
+{ Excellent! The rook supports e4. You've played the Italian Game like a master: center, development, castling. }
+*
 
 [Event "3. The center plan: c3 and d4"]
 [Orientation "white"]
 [ChapterMode "normal"]
 
 { White can also play the sharper 5.d4 and fight for the center right away. This is the classical Giuoco Piano. }
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 { Preparing d4. } 4... Nf6
-5. d4 { White strikes in the center and attacks e5. [%cal Gd4e5] } 5... exd4 { Black takes. Otherwise White would play d5 or dxe5 and grab a lot of space. }
-6. cxd4 { White now has the "ideal center": pawns on e4 and d4. [%csl Ge4,Gd4] } ( 6. e5 { Also popular: push the pawn and kick the knight. } ) 6... Bb4+ { Black's bishop had to move and gives check. }
-7. Bd2 { Block the check while developing. } 7... Bxd2+ 8. Nbxd2 { Recapture with the knight, keeping the d4 pawn protected. }
-8... d5! { Key idea for Black: challenge White's center at once before it gets too strong. }
-9. exd5 Nxd5 10. Qb3 { The queen attacks the d5 knight and eyes f7 and b7. [%cal Gb3f7,Gb3b7] } 10... Nce7 { Defends d5 with a second piece. }
-11. O-O O-O { White has an isolated pawn on d4, but active pieces and open lines. Balanced, with chances for both sides. Lesson: in the Italian, c3 + d4 is White's main way to build a center, and Black should answer with ...d5 to fight back. }
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 { Preparing d4. } 4... Nf6 5. d4
+{ White strikes in the center and attacks e5. [%cal Gd4e5] } 5... exd4
+{ Black takes. Otherwise White would play d5 or dxe5 and grab a lot of space. } 6. cxd4
+{ White now has the "ideal center": pawns on e4 and d4. [%csl Ge4,Gd4] } ( 6. e5
+{ Also popular: push the pawn and kick the knight. } ) 6... Bb4+
+{ Black's bishop had to move and gives check. } 7. Bd2 { Block the check while developing. } 7...
+Bxd2+ 8. Nbxd2 { Recapture with the knight, keeping the d4 pawn protected. } 8... d5 $1
+{ Key idea for Black: challenge White's center at once before it gets too strong. } 9. exd5 Nxd5
+10. Qb3 { The queen attacks the d5 knight and eyes f7 and b7. [%cal Gb3f7,Gb3b7] } 10... Nce7
+{ Defends d5 with a second piece. } 11. O-O O-O
+{ White has an isolated pawn on d4, but active pieces and open lines. Balanced, with chances for both sides. Lesson: in the Italian, c3 + d4 is White's main way to build a center, and Black should answer with ...d5 to fight back. }
+*
 
 [Event "4. Attack on f7: the Fried Liver"]
 [Orientation "white"]
 [ChapterMode "normal"]
 
-{ The most famous trap of the Italian. It happens after 3...Nf6, the Two Knights Defense. }
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 { Black counterattacks e4 instead of copying with ...Bc5. }
-4. Ng5 { White attacks f7 twice, with the knight and the bishop, while only the king defends it. [%cal Rg5f7,Rc4f7] [%csl Rf7] }
-4... d5 { The right defense: block the bishop's line toward f7. }
-5. exd5 { White takes the pawn. How should Black recapture? }
-5... Nxd5? { Natural, but a mistake! } ( 5... Na5! { This is correct: the knight attacks the c4 bishop. See the quiz in chapter 7. } )
-6. Nxf7! { The Fried Liver sacrifice! The knight forks the queen and the h8 rook. [%cal Rf7d8,Rf7h8] } ( 6. d4 { Very strong too, but the sacrifice is the famous idea. } )
-6... Kxf7 7. Qf3+ { Check! The queen also attacks the d5 knight. [%cal Rf3d5] }
-7... Ke6 { The king must protect the knight and walks into the center. }
-8. Nc3 { A third attacker on d5, and the knight there is pinned to the king by the c4 bishop. [%cal Rc3d5,Rc4e6] [%csl Re6] }
-8... Ncb4 { Black's best defense, adding another defender. White has a dangerous attack against the exposed king. Lesson: after 4.Ng5, Black must NOT recapture with 5...Nxd5. }
+{ The most famous trap of the Italian. It happens after 3...Nf6, the Two Knights Defense. } 1. e4
+e5 2. Nf3 Nc6 3. Bc4 Nf6 { Black counterattacks e4 instead of copying with ...Bc5. } 4. Ng5
+{ White attacks f7 twice, with the knight and the bishop, while only the king defends it. [%csl Rf7][%cal Rg5f7,Rc4f7] }
+4... d5 { The right defense: block the bishop's line toward f7. } 5. exd5
+{ White takes the pawn. How should Black recapture? } 5... Nxd5 $2 { Natural, but a mistake! } (
+5... Na5 $1 { This is correct: the knight attacks the c4 bishop. See the quiz in chapter 7. } ) 6.
+Nxf7 $1
+{ The Fried Liver sacrifice! The knight forks the queen and the h8 rook. [%cal Rf7d8,Rf7h8] } ( 6.
+d4 { Very strong too, but the sacrifice is the famous idea. } ) 6... Kxf7 7. Qf3+
+{ Check! The queen also attacks the d5 knight. [%cal Rf3d5] } 7... Ke6
+{ The king must protect the knight and walks into the center. } 8. Nc3
+{ A third attacker on d5, and the knight there is pinned to the king by the c4 bishop. [%csl Re6][%cal Rc3d5,Rc4e6] }
+8... Nb4
+{ Black's best defense, adding another defender. White has a dangerous attack against the exposed king. Lesson: after 4.Ng5, Black must NOT recapture with 5...Nxd5. }
+*
 
 [Event "5. Don't fall for it: Blackburne Shilling trap"]
 [Orientation "white"]
 [ChapterMode "normal"]
 
-{ Some players try a trick against the Italian. Learn it so you don't fall for it. }
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 { The Blackburne Shilling Gambit. Black moves the knight twice and leaves e5 unprotected. It looks like a free pawn... [%csl Ye5] }
-4. Nxd4! { Simple and strong: trade off the annoying knight. } ( 4. Nxe5? { Greedy! White takes the bait. } 4... Qg5! { A double attack on the e5 knight and the g2 pawn. [%cal Rg5e5,Rg5g2] } 5. Nxf7?? { Forks the queen and rook... but Black ignores it! } 5... Qxg2 { Now the h1 rook is attacked. } 6. Rf1 Qxe4+ 7. Be2 Nf3# { Checkmate! The e2 bishop is pinned, so it can't take the knight. [%csl Re1] } )
-4... exd4 5. O-O { Castle and play c3 next to open lines. White is better and Black's trick has failed. [%cal Gc2c3] }
+{ Some players try a trick against the Italian. Learn it so you don't fall for it. } 1. e4 e5 2.
+Nf3 Nc6 3. Bc4 Nd4
+{ The Blackburne Shilling Gambit. Black moves the knight twice and leaves e5 unprotected. It looks like a free pawn... [%csl Ye5] }
+4. Nxd4 $1 { Simple and strong: trade off the annoying knight. } ( 4. Nxe5 $2
+{ Greedy! White takes the bait. } 4... Qg5 $1
+{ A double attack on the e5 knight and the g2 pawn. [%cal Rg5e5,Rg5g2] } 5. Nxf7 $4
+{ Forks the queen and rook... but Black ignores it! } 5... Qxg2 { Now the h1 rook is attacked. } 6.
+Rf1 Qxe4+ 7. Be2 Nf3#
+{ Checkmate! The e2 bishop is pinned, so it can't take the knight. [%csl Re1] } ) 4... exd4 5. O-O
+{ Castle and play c3 next to open lines. White is better and Black's trick has failed. [%cal Gc2c3] }
+*
 
 [Event "6. Quiz: punish the mistake"]
 [Orientation "white"]
@@ -70,9 +99,10 @@
 [FEN "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6"]
 
 { Black just played 5...Nxd5?, the mistake from chapter 4. You're White: punish it! Hint: look at f7. }
-6. Nxf7! { Correct! The knight forks the queen and the rook. } ( 6. d4 { This is a strong move too, but find the famous sacrifice from chapter 4! } ) 6... Kxf7
-7. Qf3+ { Yes! Check, plus an attack on d5. } 7... Ke6
-8. Nc3 { Perfect! Three attackers on the pinned d5 knight, and Black's king is stuck in the center. }
+6. Nxf7 $1 { Correct! The knight forks the queen and the rook. } ( 6. d4
+{ This is a strong move too, but find the famous sacrifice from chapter 4! The green arrow shows the right move. [%cal Rd2d4,Gg5f7] }
+) 6... Kxf7 7. Qf3+ { Yes! Check, plus an attack on d5. } 7... Ke6 8. Nc3
+{ Perfect! Three attackers on the pinned d5 knight, and Black's king is stuck in the center. } *
 
 [Event "7. Quiz: defend as Black"]
 [Orientation "black"]
@@ -81,10 +111,16 @@
 [FEN "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5"]
 
 { Now you're Black. White just captured on d5. Recapturing loses to the Fried Liver, so what should you play instead? Hint: attack the dangerous bishop. }
-5... Na5! { Correct! The knight attacks the c4 bishop and gets it out of the attack on f7. [%cal Ra5c4] } ( 5... Nxd5 { That's the mistake! White plays 6.Nxf7! (see chapter 4). } )
-6. Bb5+ c6 { Good! Block the check and attack the bishop at the same time. } ( 6... Bd7 { Playable, but ...c6 is stronger: it gains time against the bishop. } )
-7. dxc6 bxc6 { Right. Black is a pawn down but has fast development. } 8. Be2 h6 { Yes! Kick the knight away. }
-9. Nf3 e4 { Great! Gain more time against the knight. Black has excellent activity for the pawn. This is the main line of the Two Knights Defense. }
+5... Na5 $1
+{ Correct! The knight attacks the c4 bishop and gets it out of the attack on f7. [%cal Ra5c4] } (
+5... Nxd5
+{ That's the mistake! White plays 6.Nxf7! (see chapter 4). The green arrow shows the right move. [%cal Rf6d5,Gc6a5] }
+) 6. Bb5+ c6 { Good! Block the check and attack the bishop at the same time. } ( 6... Bd7
+{ Playable, but ...c6 is stronger: it gains time against the bishop. The green arrow shows the right move. [%cal Rc8d7,Gc7c6] }
+) 7. dxc6 bxc6 { Right. Black is a pawn down but has fast development. } 8. Be2 h6
+{ Yes! Kick the knight away. } 9. Nf3 e4
+{ Great! Gain more time against the knight. Black has excellent activity for the pawn. This is the main line of the Two Knights Defense. }
+*
 
 [Event "8. Quiz: avoid the trap"]
 [Orientation "white"]
@@ -93,6 +129,11 @@
 [FEN "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"]
 
 { Black played 3...Nd4. The e5 pawn looks free, but remember chapter 5! What's the simple, good move? }
-4. Nxd4! { Right! Trade the active knight and don't take the bait. } ( 4. Nxe5 { That's the trap! After 4...Qg5! Black attacks your knight and g2. Try again. } ) ( 4. O-O { This is fine too, but trading the knight is the cleanest solution. } )
-4... exd4
-5. O-O { Well done! Castle now and play c3 next. White has an easy, pleasant game. } ( 5. c3 { Also good! But first get your king safe. } )
+4. Nxd4 $1 { Right! Trade the active knight and don't take the bait. } ( 4. Nxe5
+{ That's the trap! After 4...Qg5! Black attacks your knight and g2. Try again. The green arrow shows the right move. [%cal Rf3e5,Gf3d4] }
+) ( 4. O-O
+{ This is fine too, but trading the knight is the cleanest solution. The green arrow shows the right move. [%cal Re1g1,Gf3d4] }
+) 4... exd4 5. O-O { Well done! Castle now and play c3 next. White has an easy, pleasant game. } (
+5. c3
+{ Also good! But first get your king safe. The green arrow shows the right move. [%cal Rc2c3,Ge1g1] }
+) *

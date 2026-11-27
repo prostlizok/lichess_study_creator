@@ -12,11 +12,21 @@ import time
 import requests
 
 BASE_URL = "https://lichess.org"
-USER_AGENT = "lichess-study-creator/0.1 (personal study generator)"
+USER_AGENT = "lichess-study-creator/0.2 (personal study generator)"
 
 
 class LichessError(RuntimeError):
     pass
+
+
+def parse_study_id(value: str) -> str:
+    """Accept a bare id or any study / chapter URL and return the 8-char study id."""
+    m = re.search(r"study/([A-Za-z0-9]{8})", value)
+    if m:
+        return m.group(1)
+    if re.fullmatch(r"[A-Za-z0-9]{8}", value):
+        return value
+    raise ValueError(f"'{value}' is not a Lichess study id or URL")
 
 
 class LichessClient:
@@ -85,7 +95,8 @@ class LichessClient:
         orientation: str | None = None,
         mode: str | None = None,
     ) -> list[dict]:
-        """Import PGN as new chapter(s). mode: None (normal), 'practice', 'conceal' or 'gamebook'."""
+        """Import PGN as new chapter(s), appended at the end of the study.
+        mode: None (normal), 'practice', 'conceal' or 'gamebook'."""
         data = {"pgn": pgn}
         if name:
             data["name"] = name[:100]
@@ -98,12 +109,13 @@ class LichessClient:
             raise LichessError(f"import-pgn reported an error: {body['error']}")
         return body.get("chapters", [])
 
-    def chapter_ids(self, study_id: str) -> list[tuple[str, str]]:
-        """Return [(chapter_id, chapter_name)] by exporting the study PGN."""
-        pgn = self._request("GET", f"/api/study/{study_id}.pgn").text
-        ids = re.findall(r'\[ChapterURL "[^"]*/study/[^/"]+/([^/"]+)"\]', pgn)
-        names = re.findall(r'\[ChapterName "([^"]*)"\]', pgn)
-        return list(zip(ids, names)) if len(ids) == len(names) else [(i, "") for i in ids]
+    def export_study_pgn(self, study_id: str) -> str:
+        """All chapters as PGN, with ChapterName / ChapterURL / ChapterMode / Orientation tags."""
+        return self._request("GET", f"/api/study/{study_id}.pgn").text
+
+    def update_chapter_moves(self, study_id: str, chapter_id: str, pgn: str) -> None:
+        """Replace a chapter's move tree (comments, variations, arrows). Tags and settings are kept."""
+        self._request("POST", f"/api/study/{study_id}/{chapter_id}/moves", data={"pgn": pgn})
 
     def delete_chapter(self, study_id: str, chapter_id: str) -> None:
         self._request("DELETE", f"/api/study/{study_id}/{chapter_id}")
