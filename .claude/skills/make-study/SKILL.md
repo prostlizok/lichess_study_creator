@@ -10,7 +10,7 @@ Input: `$ARGUMENTS`
 
 The pipeline is: **read source → extract positions & ideas → design lesson → write lesson PGN →
 verify (validator + engine/tablebase) → publish → report**. Run every command from the repo root
-with `.venv/bin/python`. The format reference is `README.md` ("Lesson file format").
+with `./study` (shortcut for `.venv/bin/python study.py`). The format reference is `README.md` ("Lesson file format").
 Use the session scratchpad for intermediate files (page images, extracted text, outline).
 
 ## 0. Scope
@@ -100,8 +100,8 @@ Interactive (`gamebook`) rules. The script relies on these:
 ## 5. Verify (mandatory, repeat until clean)
 
 ```
-.venv/bin/python study.py check   lessons/<slug>.pgn
-.venv/bin/python study.py analyze lessons/<slug>.pgn          # --notes for quizzes, --time 0.5 for sharp lines
+./study check   lessons/<slug>.pgn
+./study analyze lessons/<slug>.pgn          # --notes for quizzes, --time 0.5 for sharp lines
 ```
 - Fix every `✗` error. Fix each `!` warning, or keep it only with a reason you tell the user.
 - `--notes` lists equally good moves the student would be told are wrong. In quizzes either pick

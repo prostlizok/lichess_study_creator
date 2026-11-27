@@ -4,12 +4,12 @@ Lesson PGN files in `lessons/` → Lichess studies via `study.py` (see README.md
 To build a study from a book, article, PGN or topic, follow the `make-study` skill.
 
 ## Commands (from repo root)
-- `.venv/bin/python study.py check|analyze <lesson>`: validate moves / check quality with Stockfish + tablebase
-- `.venv/bin/python study.py create|update <lesson>`: publish (update shows its plan with `--dry-run`)
-- `.venv/bin/python study.py pull <study> -o <lesson>`: download a study (keeps edits made on Lichess)
-- `.venv/bin/python study.py position --fen … --moves …`: print a board (verify diagram transcriptions)
-- `.venv/bin/python study.py fetch <lichess urls…>`: download studies / practice / games into `sources/`
-- `.venv/bin/python study.py merge a.pgn:1-3 b.pgn -o <lesson>`: combine chapters from several files
+- `./study check|analyze <lesson>`: validate moves / check quality with Stockfish + tablebase
+- `./study create|update <lesson>`: publish (update shows its plan with `--dry-run`)
+- `./study pull <study> -o <lesson>`: download a study (keeps edits made on Lichess)
+- `./study position --fen … --moves …`: print a board (verify diagram transcriptions)
+- `./study fetch <lichess urls…>`: download studies / practice / games into `sources/`
+- `./study merge a.pgn:1-3 b.pgn -o <lesson>`: combine chapters from several files
 
 ## Rules
 - Never upload a lesson that hasn't passed `check` and `analyze` with zero errors.
